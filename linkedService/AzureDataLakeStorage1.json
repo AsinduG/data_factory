@@ -1,0 +1,16 @@
+{
+	"name": "AzureDataLakeStorage1",
+	"properties": {
+		"parameters": {
+			"adls_url": {
+				"type": "string",
+				"defaultValue": "https://adlsgen2fordevelopment.dfs.core.windows.net"
+			}
+		},
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "@{linkedService().adls_url}"
+		}
+	}
+}
