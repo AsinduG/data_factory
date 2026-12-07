@@ -340,10 +340,9 @@
 									"userProperties": [],
 									"typeProperties": {
 										"source": {
-											"type": "AzureSqlSource",
-											"sqlReaderQuery": "@concat(\n    'SELECT * FROM PUBLIC.', \n    activity('lookup_config_metadata').output.firstRow.source_table_name,\n    if(\n        equals(activity('lookup_config_metadata').output.firstRow.load_type, 'FULL'),\n        '',\n        concat(' WHERE ' , activity('lookup_config_metadata').output.firstRow.watermark_column, ' > ', '''', variables('watermark_value'), '''')\n    )\n)",
-											"queryTimeout": "02:00:00",
-											"partitionOption": "None"
+											"type": "PostgreSqlV2Source",
+											"query": "@concat(\n    'SELECT * FROM PUBLIC.', \n    activity('lookup_config_metadata').output.firstRow.source_table_name,\n    if(\n        equals(activity('lookup_config_metadata').output.firstRow.load_type, 'FULL'),\n        '',\n        concat(' WHERE ' , activity('lookup_config_metadata').output.firstRow.watermark_column, ' > ', '''', variables('watermark_value'), '''')\n    )\n)",
+											"queryTimeout": "02:00:00"
 										},
 										"sink": {
 											"type": "ParquetSink",
@@ -366,7 +365,7 @@
 									},
 									"inputs": [
 										{
-											"referenceName": "AzureSqlTable1",
+											"referenceName": "PostgreSqlTable1",
 											"type": "DatasetReference"
 										}
 									],
