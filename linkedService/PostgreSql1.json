@@ -1,0 +1,39 @@
+{
+	"name": "PostgreSql1",
+	"properties": {
+		"parameters": {
+			"postgres_server_name": {
+				"type": "string",
+				"defaultValue": "ep-muddy-heart-b16biwrs-pooler.c-5.eu-central-1.aws.neon.tech"
+			},
+			"key_vault_url": {
+				"type": "string",
+				"defaultValue": "https://kv-dev-meta.vault.azure.net/"
+			}
+		},
+		"annotations": [],
+		"type": "PostgreSqlV2",
+		"typeProperties": {
+			"server": "@{linkedService().postgres_server_name}",
+			"port": 5432,
+			"database": "neondb",
+			"username": "neondb_owner",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "AzureKeyVault1",
+					"type": "LinkedServiceReference",
+					"parameters": {
+						"key_vault_url": {
+							"value": "@linkedService().key_vault_url",
+							"type": "Expression"
+						}
+					}
+				},
+				"secretName": "postgres-pwd"
+			},
+			"sslMode": 2,
+			"authenticationType": "Basic"
+		}
+	}
+}
