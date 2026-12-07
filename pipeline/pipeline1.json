@@ -50,6 +50,8 @@
 			{
 				"name": "landing_to_bronze",
 				"type": "DatabricksNotebook",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Switch1",
@@ -91,6 +93,8 @@
 			{
 				"name": "bronze_to_silver",
 				"type": "DatabricksNotebook",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "landing_to_bronze",
