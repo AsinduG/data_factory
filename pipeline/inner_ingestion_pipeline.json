@@ -1,5 +1,5 @@
 {
-	"name": "pipeline1",
+	"name": "inner_ingestion_pipeline",
 	"properties": {
 		"activities": [
 			{
