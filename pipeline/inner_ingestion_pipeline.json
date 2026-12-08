@@ -136,6 +136,8 @@
 			{
 				"name": "write_to_audit_table",
 				"type": "Script",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "bronze_to_silver",
@@ -154,7 +156,10 @@
 				"userProperties": [],
 				"linkedServiceName": {
 					"referenceName": "AzureSqlDatabase1",
-					"type": "LinkedServiceReference"
+					"type": "LinkedServiceReference",
+					"parameters": {
+						"azure_sql_server_name": "sql-dev-metadataserver.database.windows.net"
+					}
 				},
 				"typeProperties": {
 					"scripts": [
