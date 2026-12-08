@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-dev-meta"
+		},
+		"AzureDataLakeStorage1_properties_typeProperties_url": {
+			"value": "@{linkedService().adls_url}"
+		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"value": "@{linkedService().key_vault_url}"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_server": {
+			"value": "@{linkedService().azure_sql_server_name}"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_database": {
+			"value": "metadata"
+		},
+		"PostgreSql1_properties_typeProperties_server": {
+			"value": "@{linkedService().postgres_server_name}"
+		},
+		"PostgreSql1_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"PostgreSql1_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
